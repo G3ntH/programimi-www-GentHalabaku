@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Planifiko një pasdite me 20 euro</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <a class="skip" href="#main">Kalo te përmbajtja</a>
+
+    <header>
+        <p>Programimi në WWW · Java VI</p>
+        <h1>Planifiko një pasdite me 20 euro</h1>
+        <p>Planifiko aktivitetet dhe kontrollo buxhetin tënd.</p>
+    </header>
+
+    <main id="main">
+
+        <section class="kalkulatori">
+
+            <h2>Kalkulatori i buxhetit</h2>
+
+            <p>
+                Shkruaj çmimin për person, numrin e personave
+                dhe buxhetin që ke në dispozicion.
+            </p>
+
+            <form id="forma">
+
+                <div class="fusha">
+                    <label for="cmimi">Çmimi për person (€)</label>
+                    <input
+                        type="number"
+                        id="cmimi"
+                        min="0"
+                        step="0.01"
+                        placeholder="Shembull: 4"
+                        required
+                    >
+                </div>
+
+                <div class="fusha">
+                    <label for="persona">Numri i personave (1-5)</label>
+                    <input
+                        type="number"
+                        id="persona"
+                        min="1"
+                        max="5"
+                        step="1"
+                        placeholder="Shembull: 5"
+                        required
+                    >
+                </div>
+
+                <div class="fusha">
+                    <label for="buxheti">Buxheti (€)</label>
+                    <input
+                        type="number"
+                        id="buxheti"
+                        min="0"
+                        step="0.01"
+                        value="20"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Llogarit buxhetin</button>
+
+            </form>
+
+            <div id="rezultati" aria-live="polite" role="status">
+                <p>Plotëso të dhënat për të parë rezultatin.</p>
+            </div>
+
+        </section>
+
+        <section class="informata">
+
+            <h2>Si funksionon?</h2>
+
+            <ul>
+                <li>Çmimi shumëzohet me numrin e personave.</li>
+                <li>Totali krahasohet me buxhetin.</li>
+                <li>Shfaqet shuma e mbetur ose tejkalimi i buxhetit.</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Shembull mësimor · Të dhëna të sajuara · Vetëm front end
+    </footer>
+
+    <script type="module">
+        import { llogarit } from "./logjika.js";
+
+        const forma = document.getElementById("forma");
+        const rezultati = document.getElementById("rezultati");
+
+        forma.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const cmimi = Number(document.getElementById("cmimi").value);
+            const persona = Number(document.getElementById("persona").value);
+            const buxheti = Number(document.getElementById("buxheti").value);
+
+            const pergjigjja = llogarit(cmimi, persona, buxheti);
+
+            if (!pergjigjja.ok) {
+                rezultati.className = "gabim";
+
+                rezultati.innerHTML = `
+                    <h3>Gabim!</h3>
+                    <p>${pergjigjja.error}</p>
+                `;
+
+                return;
+            }
+
+            const total = pergjigjja.total.toFixed(2);
+            const mbetja = pergjigjja.mbetja.toFixed(2);
+
+            if (pergjigjja.brenda) {
+                rezultati.className = "sukses";
+
+                rezultati.innerHTML = `
+                    <h3>Buxheti është i mjaftueshëm!</h3>
+                    <p>Çmimi total: ${total} €</p>
+                    <p>Paratë e mbetura: ${mbetja} €</p>
+                    <p>Aktiviteti mund të realizohet.</p>
+                `;
+            } else {
+                rezultati.className = "gabim";
+
+                rezultati.innerHTML = `
+                    <h3>Buxheti nuk është i mjaftueshëm!</h3>
+                    <p>Çmimi total: ${total} €</p>
+                    <p>Tejkalimi i buxhetit: ${Math.abs(pergjigjja.mbetja).toFixed(2)} €</p>
+                    <p>Duhet një buxhet më i madh.</p>
+                `;
+            }
+        });
+    </script>
+
+</body>
+</html>
