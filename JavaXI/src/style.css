@@ -1,0 +1,151 @@
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #17263c;
+  background: #f3f6fb;
+  line-height: 1.6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  background: #126d64;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+header p {
+  margin-bottom: 0;
+}
+
+main {
+  max-width: 1080px;
+  margin: auto;
+  padding: 25px;
+}
+
+h2 {
+  margin-top: 30px;
+}
+
+.panel {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+  border: 1px solid #ccd6e3;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #aab7c7;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: 2px solid #126d64;
+  border-color: #126d64;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(240px, 1fr)
+  );
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border: 1px solid #ccd6e3;
+  border-radius: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card h3 {
+  color: #126d64;
+  margin-top: 15px;
+}
+
+.category {
+  display: inline-block;
+  background: #e0f2ef;
+  color: #126d64;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.muted {
+  color: #485870;
+  font-weight: bold;
+}
+
+.success {
+  color: #086345;
+  font-weight: bold;
+}
+
+.error {
+  color: #a01818;
+  font-weight: bold;
+}
+
+.empty-state {
+  background: white;
+  border: 1px dashed #aab7c7;
+  border-radius: 10px;
+  padding: 30px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.empty-state h3 {
+  color: #a01818;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  background: #17263c;
+  color: white;
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: 15px;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+  }
+}
